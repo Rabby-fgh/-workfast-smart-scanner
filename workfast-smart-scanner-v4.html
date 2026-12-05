@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07182f">
+<title>WorkFast Smart Scanner</title>
+<style>
+:root{--bg:#071426;--panel:#102440;--line:#294463;--blue:#3478f6;--text:#f5f8ff;--muted:#a9bdd2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16375b,#091a31 48%,#061225);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+.app{width:min(900px,100%);margin:auto;padding:16px 13px 30px}header,.card{background:rgba(16,36,64,.97);border:1px solid var(--line);border-radius:19px;box-shadow:0 12px 32px #0002}
+header{display:flex;align-items:center;gap:13px;padding:17px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#4389ff,#1856d4);display:grid;place-items:center;font-size:25px}.brand{flex:1}.brand h1{font-size:19px;margin:0}.brand p{font-size:10px;color:#91baff;margin:4px 0 0;letter-spacing:1px}
+.card{margin-top:15px;padding:17px}.title{font-size:17px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px}
+.preview{border:1.5px dashed #52749b;border-radius:15px;background:#091a30;min-height:155px;display:grid;place-items:center;text-align:center;padding:15px;overflow:hidden;color:var(--muted);font-size:13px}.preview img{max-width:100%;max-height:340px;object-fit:contain;border-radius:9px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 15px;border:0;border-radius:11px;background:linear-gradient(135deg,#3478f6,#1d5fe0);color:white;font-weight:700;font-size:14px;min-height:45px;cursor:pointer}.btn.alt{background:#1b3858;border:1px solid #3a5b7d}.btn:disabled{opacity:.48;cursor:not-allowed}input[type=file]{display:none}
+.progressmeta{display:flex;justify-content:space-between;color:#c0d3e9;font-size:12px;margin-top:15px}.progress{height:8px;border-radius:20px;background:#263f5e;overflow:hidden;margin-top:7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#3478f6,#51b5ff);transition:width .2s}.status{min-height:22px;margin-top:8px;font-size:12px;color:#a9c7ec;line-height:1.5}.good{color:#8fe1ba}.bad{color:#ffaaaa}
+label.field{display:block;color:var(--muted);font-size:12px;margin:12px 0 7px}textarea{width:100%;min-height:245px;resize:vertical;background:#08192e;color:#f7faff;border:1px solid #355474;border-radius:13px;padding:14px;font:15px/1.65 system-ui,sans-serif;outline:none}textarea:focus{border-color:#5791ff;box-shadow:0 0 0 3px #3478f622}.copy{width:100%;margin-top:11px;min-height:51px;font-size:15px}.note{font-size:11px;line-height:1.6;color:#9eb4ce;background:#0a1b31;border:1px solid #203c5d;border-radius:11px;padding:11px;margin-top:13px}footer{text-align:center;color:#8da6c3;font-size:12px;padding:21px 5px}footer b{display:block;color:#e9f1ff;margin-top:5px;font-size:13px}
+@media(max-width:540px){.app{padding:11px 10px 24px}.card{padding:14px}.brand h1{font-size:17px}.btn{flex:1}}
+</style></head>
+<body><main class="app">
+<header><div class="logo">▣</div><div class="brand"><h1>WorkFast Smart Scanner</h1><p>PHOTO TO TEXT • OCR • ONE-TAP COPY</p></div></header>
+<section class="card">
+<h2 class="title">📷 ছবি থেকে লেখা বের করুন</h2><p class="sub">NID, জন্মনিবন্ধন, সার্টিফিকেট বা যেকোনো ডকুমেন্টের ছবি দিন। স্ক্যান শেষে সম্পূর্ণ লেখা নিচের বক্সে চলে আসবে।</p>
+<div class="preview" id="preview">📄<br>এখানে ডকুমেন্টের ছবি দেখাবে<br>JPG, PNG, WEBP</div>
+<div class="controls"><label class="btn" for="photo">＋ ছবি নির্বাচন</label><label class="btn alt" for="camera">📸 ক্যামেরা</label><input id="photo" type="file" accept="image/*"><input id="camera" type="file" accept="image/*" capture="environment"></div>
+<div class="controls"><button class="btn" id="scan" disabled>✨ লেখা স্ক্যান করুন</button><button class="btn alt" id="clear">↻ নতুন করে শুরু</button></div>
+<div class="progressmeta"><span id="progressText">প্রস্তুত</span><span id="percent">0%</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="status" id="status" aria-live="polite">প্রথমে একটি ছবি নির্বাচন করুন।</div>
+</section>
+<section class="card"><h2 class="title">📝 Extracted Text</h2><p class="sub">স্ক্যান করা সম্পূর্ণ লেখা এখানে আসবে। কপি করার আগে চাইলে ভুল বানান বা সংখ্যা ঠিক করে নিন।</p>
+<label class="field" for="result">স্ক্যান করা লেখা</label><textarea id="result" placeholder="আপনার ছবির লেখা এখানে দেখা যাবে…"></textarea>
+<button class="btn copy" id="copy" disabled>▢ সম্পূর্ণ লেখা কপি করুন</button>
+<div class="controls"><button class="btn alt" id="selectAll">সব লেখা সিলেক্ট</button><button class="btn alt" id="download" disabled>⬇ TXT ডাউনলোড</button></div>
+<div class="note">গুরুত্বপূর্ণ: বাংলা OCR-এ কিছু অক্ষর বা সংখ্যা ভুল পড়তে পারে। NID/জন্মনিবন্ধনের তথ্য ব্যবহারের আগে মূল ছবির সঙ্গে মিলিয়ে নিন। ছবি আপনার ব্রাউজারেই প্রসেস হয়; OCR চালাতে প্রথমবার ইন্টারনেট প্রয়োজন।</div>
+</section>
+<footer>WorkFast Smart Scanner<b>Made by Rabbi | From MJP</b></footer></main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);let file=null,previewUrl=null,workerPromise=null,busy=false;
+function status(s,kind=''){$('status').textContent=s;$('status').className='status '+kind}
+function progress(n,label){n=Math.max(0,Math.min(100,Math.round(n||0)));$('bar').style.width=n+'%';$('percent').textContent=n+'%';if(label)$('progressText').textContent=label}
+function choose(f){if(!f)return;if(!f.type.startsWith('image/')){status('একটি ছবি ফাইল নির্বাচন করুন।','bad');return}file=f;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(f);let im=new Image();im.alt='Document preview';im.src=previewUrl;$('preview').replaceChildren(im);$('scan').disabled=false;progress(0,'ছবি প্রস্তুত');status('ছবি যুক্ত হয়েছে। এখন লেখা স্ক্যান করুন।','good')}
+$('photo').onchange=e=>choose(e.target.files[0]);$('camera').onchange=e=>choose(e.target.files[0]);
+async function getWorker(){if(workerPromise)return workerPromise;if(!window.Tesseract)throw Error('OCR ইঞ্জিন লোড হয়নি। ইন্টারনেট চালু করে Refresh করুন।');workerPromise=(async()=>{status('প্রথমবার বাংলা ও ইংরেজি OCR ডেটা লোড হচ্ছে…');let w=await Tesseract.createWorker('ben+eng',1,{logger:m=>{if(m.status==='loading language traineddata')status('বাংলা ও ইংরেজি ভাষার ডেটা ডাউনলোড হচ্ছে… প্রথমবার সময় লাগতে পারে।');else if(m.status==='recognizing text'){status('ছবি থেকে লেখা পড়া হচ্ছে…');if(typeof m.progress==='number')progress(m.progress*100,'স্ক্যান চলছে')}}});await w.setParameters({preserve_interword_spaces:'1'});return w})();try{return await workerPromise}catch(e){workerPromise=null;throw e}}
+async function prepare(f){let b=await createImageBitmap(f),scale=Math.min(2,2600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*scale));c.height=Math.max(1,Math.round(b.height*scale));let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close();return c}
+$('scan').onclick=async()=>{if(!file||busy)return;busy=true;$('scan').disabled=true;progress(0,'প্রস্তুতি');try{let w=await getWorker();status('ছবি প্রস্তুত করা হচ্ছে…');let img=await prepare(file);status('স্ক্যান চলছে। ছবি ও লেখার পরিমাণ অনুযায়ী সময় লাগতে পারে…');let r=await w.recognize(img),txt=r?.data?.text?.trim()||'';$('result').value=txt;$('copy').disabled=!txt;$('download').disabled=!txt;progress(100,'সম্পন্ন');if(txt){status('স্ক্যান সম্পন্ন! সম্পূর্ণ লেখা নিচের বক্সে এসেছে। এখন Copy চাপুন।','good');$('result').scrollIntoView({behavior:'smooth',block:'center'})}else status('কোনো লেখা শনাক্ত হয়নি। আরও পরিষ্কার ও সোজা ছবি দিন।','bad')}catch(e){console.error(e);status('স্ক্যান করা যায়নি: '+(e.message||'অজানা সমস্যা')+'। ইন্টারনেট সংযোগ দেখুন।','bad')}finally{busy=false;$('scan').disabled=!file}};
+async function copyText(){let t=$('result').value;if(!t.trim())return;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(t);else{ $('result').focus();$('result').select();if(!document.execCommand('copy'))throw Error('copy failed')}status('সম্পূর্ণ লেখা কপি হয়েছে। যেখানে দরকার Paste করুন।','good')}catch(e){$('result').focus();$('result').select();status('লেখা সিলেক্ট করা হয়েছে। এখন Copy নির্বাচন করুন।','bad')}}
+$('copy').onclick=copyText;$('selectAll').onclick=()=>{$('result').focus();$('result').select();status('সব লেখা সিলেক্ট হয়েছে।','good')};
+$('result').oninput=()=>{let ok=!!$('result').value.trim();$('copy').disabled=!ok;$('download').disabled=!ok};
+$('download').onclick=()=>{let u=URL.createObjectURL(new Blob([$('result').value],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='workfast-extracted-text.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('clear').onclick=()=>{file=null;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;$('photo').value='';$('camera').value='';$('preview').textContent='📄 ছবি নির্বাচন করুন';$('result').value='';$('scan').disabled=true;$('copy').disabled=true;$('download').disabled=true;progress(0,'প্রস্তুত');status('রিসেট হয়েছে। নতুন ছবি নির্বাচন করুন।')};
+})();
+</script></body></html>
